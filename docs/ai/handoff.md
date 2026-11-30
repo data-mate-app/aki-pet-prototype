@@ -21,7 +21,7 @@
 
 本人の依頼「レポジトリの扱い方、PRの出し方、クローンの仕方、ブランチの切り方、それらのガイドのドキュメントも用意して。」。これから加わる開発者・デザイナー向けに [CONTRIBUTING.md](../../CONTRIBUTING.md) を書き、README からリンクした。AI 向けの約束（AGENTS.md）は写さず、場所だけ示した。
 
-- GitHub 側の設定は `gh api` で確かめた（2026-11-28）: main のブランチ保護なし・リポジトリのルールセットなし・マージ方法は 3 つとも許可（使ってきたのは squash だけ）・マージ後のブランチ自動削除は無効・PR テンプレートなし・PR で走る CI なし・github-pages 環境は main だけ。Organization のルールセットは権限（admin:org）がなく未確認。
+- GitHub 側の設定は `gh api` で確かめた（2026-11-28）: main のブランチ保護なし（2026-11-30 に付けた。PR 必須・承認 0 件・管理者にも適用・force push と削除は不可）・リポジトリのルールセットなし・マージ方法は 3 つとも許可（使ってきたのは squash だけ）・マージ後のブランチ自動削除は無効・PR テンプレートなし・PR で走る CI なし・github-pages 環境は main だけ。Organization のルールセットは権限（admin:org）がなく未確認。
 - ガイドのコマンドは新しいフォルダへのクローン（HTTPS・SSH・gh）から `pnpm verify`・`pnpm dev`・`pnpm preview`・`pnpm design:export` まで手元で通した。`gh workflow run deploy.yml --ref main` だけは公開が走るため実行していない。
 - 決まっていないこと（fork からの PR、レビューの担当、マージしてよい人、ライセンス、公開版を壊したときの戻し方、Issue の使い方、Node・pnpm の版の指定）は「未設定」と書いた。入れるかは本人が決める。
 

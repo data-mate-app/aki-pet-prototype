@@ -14,7 +14,7 @@
 | リポジトリ | https://github.com/data-mate-app/aki-pet-prototype （public） |
 | 既定ブランチ | `main`。公開版のもと |
 | ブランチ名 | `feature/`・`fix/`・`chore/` で始める。`codex/` は付けない |
-| 変更の入れ方 | PR を通す。`main` への直接 push・force push はしない（PR #1 からの運用） |
+| 変更の入れ方 | PR を通す。`main` はブランチ保護で直接 push・force push・削除ができない（2026-11-30 から。管理者も同じ） |
 | マージ方法 | squash（これまでの PR はすべて） |
 | PR で走る CI | なし。手元で `pnpm verify` を通して結果を PR に書く |
 | 公開 | `main` へのマージで自動（GitHub Actions → GitHub Pages） |
@@ -165,7 +165,7 @@ git commit -m "<変えたことを「〜する」の形で>"
 ## 5. PR の出し方
 
 - `main` への直接 push と force push はしない。変更は PR を通して入れる（PR #1 からの運用）。
-- リポジトリにはブランチ保護もルールセットもない（2026-11-28 確認）。Organization 側の制限は未確認。リポジトリの設定では止まらないので、人が守る。
+- `main` にはブランチ保護がある（2026-11-30 から）。PR を通さない push、force push、ブランチの削除は GitHub が拒む。管理者も例外にしていない。承認の数は 0 なので、PR を出した人が自分でマージできる（1 人でも進められるようにするため）。リポジトリのルールセットはない。Organization 側の制限は未確認。
 - **PR には自動のチェック（CI）が走らない。** `deploy.yml` は `main` への push と手動実行だけで動く。これまでの PR は、本文に `pnpm verify` の結果とブラウザで確かめたことを書いてきた（#4 を除くすべてに確認の節がある）。
 - PR のタイトルも、これまで日本語の「〜する」形。
 - squash マージでは、PR のコミットが 1 つならそのコミットの題、2 つ以上なら PR のタイトルが `main` のコミットの題になり、末尾に ` (#番号)` が付く（リポジトリの設定 `COMMIT_OR_PR_TITLE`）。PR のタイトルとコミットの題が違うと、`main` に残るのはコミットの題のほうになることがある（[#4](https://github.com/data-mate-app/aki-pet-prototype/pull/4)・[#6](https://github.com/data-mate-app/aki-pet-prototype/pull/6) がその例）。
@@ -261,7 +261,7 @@ git branch -d <ブランチ名>
 |---|---|
 | 公開範囲 | public |
 | 既定ブランチ | main |
-| main のブランチ保護 | なし |
+| main のブランチ保護 | あり（2026-11-30 から）: PR 必須・承認 0 件・管理者にも適用・force push と削除は不可・必須のステータスチェックなし |
 | ルールセット（リポジトリ） | なし |
 | Organization のルールセット | 未確認（読む権限がなかった） |
 | 許可されたマージ方法 | squash・マージコミット・rebase（これまでは squash だけ使用） |
