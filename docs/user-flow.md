@@ -3,6 +3,17 @@
 どの画面からどこへ行けるか、何を記録すると何が返ってくるかを図にしたもの。四角の中の言葉はアプリの表示に合わせている。
 図は Mermaid で書いてあり、GitHub ではそのまま図として表示される。
 
+同じ図を PNG にしたものが [user-flow/](user-flow/) にある（資料に貼るとき用。図の元はこのファイルの Mermaid で、PNG は 2026-11-27 時点の書き出し）。
+
+| 図 | PNG |
+|---|---|
+| 全体 | [01-overview.png](user-flow/01-overview.png) |
+| へやでできること | [02-room.png](user-flow/02-room.png) |
+| 家具の吹き出し | [03-furniture-bubble.png](user-flow/03-furniture-bubble.png) |
+| 記録からごほうびまで | [04-record-to-reward.png](user-flow/04-record-to-reward.png) |
+| 起動から へや まで | [05-launch-to-room.png](user-flow/05-launch-to-room.png) |
+| 記録したときの判定 | [06-record-judgement.png](user-flow/06-record-judgement.png) |
+
 ## 全体
 
 はじめて開いたときだけ 4 つの画面を通り、そのあとは「へや」から始まる。下のタブ（へや／集中／きろく／おみせ）でいつでも行き来できる。
